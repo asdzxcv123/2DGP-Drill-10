@@ -20,8 +20,8 @@ class Bird:
         self.x=random.randint(100,1500)
         self.y=300
         self.face_dir=1
-        self.frame_x=0
-        self.frame_y=0
+        self.frame_x=random.randint(0,3)
+        self.frame_y=random.randint(0,2)
         pass
 
     def update(self):
