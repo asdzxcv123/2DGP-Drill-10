@@ -6,7 +6,7 @@ TIME_PER_ACTION = 0.5
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
 FRAMES_PER_ACTION = 5
 
-PIXEL_PER_METER = (10.0 / 0.5)
+PIXEL_PER_METER = (10.0 / 0.2)
 RUN_SPEED_KMPH = 10.0
 RUN_SPEED_MPM = (RUN_SPEED_KMPH * 1000.0 / 60.0)
 RUN_SPEED_MPS = (RUN_SPEED_MPM / 60.0)
@@ -25,6 +25,10 @@ class Bird:
         pass
 
     def update(self):
+        if(self.x<25):
+            self.face_dir=1
+        if(self.x>1600-25):
+            self.face_dir=-1
         self.x+=RUN_SPEED_PPS*game_framework.frame_time*self.face_dir
 
         frame_before = int(self.frame_x)
@@ -42,6 +46,8 @@ class Bird:
 
     def draw(self):
         if self.face_dir == 1:
-            self.Image.clip_draw(int(self.frame_x)*184, int(self.frame_y)*167, 175, 167, self.x, self.y)
+            self.Image.clip_draw(int(self.frame_x)*184, int(self.frame_y)*167, 175, 167, self.x, self.y,100,100)
+        else:
+            self.Image.clip_composite_draw(int(self.frame_x)*184, int(self.frame_y)*167, 175, 167, 0,'h', self.x, self.y,100,100)
         pass
 
